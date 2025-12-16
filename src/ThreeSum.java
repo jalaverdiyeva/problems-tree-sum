@@ -1,31 +1,46 @@
-from typing import List
+import java.util.*;
 
-def threeSum(nums: List[int]) -> List[List[int]]:
-        nums.sort()  # İlk öncə array-i sıralayırıq
-result = []
+public class ThreeSum {
+    public static List<List<Integer>> threeSum(int[] nums) {
+        List<List<Integer>> result = new ArrayList<>();
+        Arrays.sort(nums); // Array-i sıralayırıq
 
-        for i in range(len(nums) - 2):
-        # Duplicate-i atlamaq üçün
-        if i > 0 and nums[i] == nums[i-1]:
-        continue
+        for (int i = 0; i < nums.length - 2; i++) {
+            // Duplicate-i atlamaq üçün
+            if (i > 0 && nums[i] == nums[i - 1]) continue;
 
-left, right = i + 1, len(nums) - 1
-        while left < right:
-total = nums[i] + nums[left] + nums[right]
-        if total == 0:
-        result.append([nums[i], nums[left], nums[right]])
-left += 1
-right -= 1
-        # Duplicate-i atmaq üçün
-                while left < right and nums[left] == nums[left-1]:
-left += 1
-        while left < right and nums[right] == nums[right+1]:
-right -= 1
-elif total < 0:
-left += 1
-        else:
-right -= 1
+            int left = i + 1;
+            int right = nums.length - 1;
 
-        return result
+            while (left < right) {
+                int sum = nums[i] + nums[left] + nums[right];
 
-# Nümunələr
+                if (sum == 0) {
+                    result.add(Arrays.asList(nums[i], nums[left], nums[right]));
+                    left++;
+                    right--;
+
+                    // Duplicate-i atmaq üçün
+                    while (left < right && nums[left] == nums[left - 1]) left++;
+                    while (left < right && nums[right] == nums[right + 1]) right--;
+                } else if (sum < 0) {
+                    left++;
+                } else {
+                    right--;
+                }
+            }
+        }
+
+        return result;
+    }
+
+    public static void main(String[] args) {
+        int[] nums1 = {-1,0,1,2,-1,-4};
+        int[] nums2 = {0,1,1};
+        int[] nums3 = {0,0,0};
+
+        System.out.println(threeSum(nums1)); // Output: [[-1,-1,2], [-1,0,1]]
+        System.out.println(threeSum(nums2)); // Output: []
+        System.out.println(threeSum(nums3)); // Output: [[0,0,0]]
+    }
+}
